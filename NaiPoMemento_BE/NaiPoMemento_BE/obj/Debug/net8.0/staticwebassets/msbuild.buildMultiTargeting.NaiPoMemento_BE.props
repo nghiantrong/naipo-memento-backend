@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\NaiPoMemento_BE.props" />
-</Project>
