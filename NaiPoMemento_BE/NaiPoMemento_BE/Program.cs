@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Repositories;
+using Repositories.Implement;
+using Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +13,8 @@ builder.Services.AddDbContext<NpmDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("NpmDBConnection"),
         b => b.MigrationsAssembly("Repositories")));
+
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 var app = builder.Build();
 
