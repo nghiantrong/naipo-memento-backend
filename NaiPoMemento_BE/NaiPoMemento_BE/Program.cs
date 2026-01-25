@@ -1,4 +1,7 @@
+using AutoMapper;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging.Abstractions;
+using Models.AutoMapper;
 using NaiPoMemento_BE.ServiceExtension;
 using Repositories;
 using Repositories.Implement;
@@ -19,6 +22,14 @@ builder.Services.AddDbContext<NpmDbContext>(options =>
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddServiceExtensions();
+builder.Services.AddSingleton<IMapper>(options =>
+{
+    var config = new MapperConfiguration(cfg =>
+    {
+        cfg.AddProfile<MappingProfile>();
+    }, NullLoggerFactory.Instance);
+    return config.CreateMapper();
+});
 
 var app = builder.Build();
 

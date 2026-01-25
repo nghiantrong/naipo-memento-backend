@@ -12,7 +12,7 @@ namespace Services.Interfaces
     {
         Task<IEnumerable<AllUserResponse>> GetAllUsersAsync();
         Task<AllUserResponse> GetUserByIdAsync(string id);
-        Task CreateUserAsync(CreateUserRequest user);
+        Task<AllUserResponse> CreateUserAsync(CreateUserRequest user);
         void UpdateUser(CreateUserRequest user);
         void DeleteUser(string id);
     }

@@ -1,5 +1,7 @@
-﻿using Models.DTOs.Request.User;
+﻿using AutoMapper;
+using Models.DTOs.Request.User;
 using Models.DTOs.Response.User;
+using Models.Entities;
 using Repositories.Interfaces;
 using Services.Interfaces;
 using System;
@@ -13,15 +15,21 @@ namespace Services.Implement
     public class UserService : IUserService
     {
         private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
 
-        public UserService(IUnitOfWork unitOfWork)
+        public UserService(IUnitOfWork unitOfWork, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
+            _mapper = mapper;
         }
 
-        public Task CreateUserAsync(CreateUserRequest user)
+        public async Task<AllUserResponse> CreateUserAsync(CreateUserRequest user)
         {
-            throw new NotImplementedException();
+            var userResponse = _mapper.Map<User>(user);
+            await _unitOfWork.UserRepo.AddAsync(userResponse);
+            await _unitOfWork.SaveChangesAsync();
+            var response = _mapper.Map<AllUserResponse>(userResponse);
+            return response;
         }
 
         public void DeleteUser(string id)
@@ -31,16 +39,19 @@ namespace Services.Implement
 
         public async Task<IEnumerable<AllUserResponse>> GetAllUsersAsync()
         {
+            //var users = await _unitOfWork.UserRepo.GetAllAsync();
+            //var response = users.Select(u => new AllUserResponse
+            //{
+            //    Id = u.Id,
+            //    FullName = u.FullName,
+            //    Nickname = u.Nickname,
+            //    Email = u.Email,
+            //    Birthday = u.Birthday,
+            //    Gender = u.Gender,
+            //});
+            //return response;
             var users = await _unitOfWork.UserRepo.GetAllAsync();
-            var response = users.Select(u => new AllUserResponse
-            {
-                Id = u.Id,
-                FullName = u.FullName,
-                Nickname = u.Nickname,
-                Email = u.Email,
-                Birthday = u.Birthday,
-                Gender = u.Gender,
-            });
+            var response = _mapper.Map<IEnumerable<AllUserResponse>>(users);
             return response;
         }
 

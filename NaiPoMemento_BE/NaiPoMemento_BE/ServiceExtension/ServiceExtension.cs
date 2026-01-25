@@ -9,7 +9,6 @@ namespace NaiPoMemento_BE.ServiceExtension
         {
             services.AddScoped<IUserService, UserService>();
 
-            
             return services;
         }
     }
