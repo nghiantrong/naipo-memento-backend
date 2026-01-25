@@ -2,6 +2,7 @@ using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Models.AutoMapper;
+using NaiPoMemento_BE.Middlewares;
 using NaiPoMemento_BE.ServiceExtension;
 using Repositories;
 using Repositories.Implement;
@@ -43,6 +44,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
+
+app.UseMiddleware<ResponseWrappingMiddleware>();
 
 app.MapControllers();
 

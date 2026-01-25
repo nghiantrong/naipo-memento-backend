@@ -39,25 +39,20 @@ namespace Services.Implement
 
         public async Task<IEnumerable<AllUserResponse>> GetAllUsersAsync()
         {
-            //var users = await _unitOfWork.UserRepo.GetAllAsync();
-            //var response = users.Select(u => new AllUserResponse
-            //{
-            //    Id = u.Id,
-            //    FullName = u.FullName,
-            //    Nickname = u.Nickname,
-            //    Email = u.Email,
-            //    Birthday = u.Birthday,
-            //    Gender = u.Gender,
-            //});
-            //return response;
             var users = await _unitOfWork.UserRepo.GetAllAsync();
             var response = _mapper.Map<IEnumerable<AllUserResponse>>(users);
             return response;
         }
 
-        public Task<AllUserResponse> GetUserByIdAsync(string id)
+        public async Task<AllUserResponse> GetUserByIdAsync(string id)
         {
-            throw new NotImplementedException();
+            var user = await _unitOfWork.UserRepo.GetByIdAsync(id);
+            if (user == null)
+            {
+                return null;
+            }
+            var response = _mapper.Map<AllUserResponse>(user);
+            return response;
         }
 
         public void UpdateUser(CreateUserRequest user)
