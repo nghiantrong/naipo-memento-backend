@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using NaiPoMemento_BE.ServiceExtension;
 using Repositories;
 using Repositories.Implement;
 using Repositories.Interfaces;
@@ -8,6 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<NpmDbContext>(options =>
     options.UseSqlServer(
@@ -15,10 +18,16 @@ builder.Services.AddDbContext<NpmDbContext>(options =>
         b => b.MigrationsAssembly("Repositories")));
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddServiceExtensions();
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 app.UseHttpsRedirection();
 

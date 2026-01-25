@@ -17,7 +17,7 @@ namespace Repositories.Implement
         private IGenericRepository<Event> _eventRepo;
         private IGenericRepository<Note> _noteRepo;
         private IGenericRepository<Notification> _notificationRepo;
-        private IGenericRepository<User> _userRepo;
+        private IUserRepository _userRepo;
 
         public UnitOfWork(NpmDbContext context)
         {
@@ -30,7 +30,7 @@ namespace Repositories.Implement
         public IGenericRepository<Event> EventRepo => _eventRepo ??= new GenericRepository<Event>(_context);
         public IGenericRepository<Note> NoteRepo => _noteRepo ??= new GenericRepository<Note>(_context);
         public IGenericRepository<Notification> NotificationRepo => _notificationRepo ??= new GenericRepository<Notification>(_context);
-        public IGenericRepository<User> UserRepo => _userRepo ??= new GenericRepository<User>(_context);
+        public IUserRepository UserRepo => _userRepo ??= new UserRepository(_context);
 
         public void Dispose()
         {

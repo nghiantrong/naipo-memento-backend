@@ -15,7 +15,7 @@ namespace Repositories.Interfaces
         IGenericRepository<Event> EventRepo { get; }
         IGenericRepository<Note> NoteRepo { get; }
         IGenericRepository<Notification> NotificationRepo { get; }
-        IGenericRepository<User> UserRepo { get; }
+        IUserRepository UserRepo { get; }
 
         Task<int> SaveChangesAsync();
     }
