@@ -32,6 +32,7 @@ namespace Repositories.Implement
             if (entity != null)
             {
                 entity.IsDeleted = true;
+                entity.UpdatedAt = DateTimeOffset.Now;
                 entity.DeletedAt = DateTimeOffset.Now;
                 _dbSet.Update(entity);
             }
@@ -84,7 +85,11 @@ namespace Repositories.Implement
 
         public void Update(T entity)
         {
-            _dbSet.Update(entity);
+            if (entity != null)
+            {
+                entity.UpdatedAt = DateTimeOffset.Now;
+                _dbSet.Update(entity);
+            }
         }
     }
 }

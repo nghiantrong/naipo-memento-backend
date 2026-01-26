@@ -16,6 +16,7 @@ namespace Models.AutoMapper
         {
             CreateMap<User, AllUserResponse>().ReverseMap();
             CreateMap<User, CreateUserRequest>().ReverseMap();
+            CreateMap<User, UpdateUserRequest>().ReverseMap();
         }
     }
 }

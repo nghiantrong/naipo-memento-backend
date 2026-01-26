@@ -6,8 +6,9 @@ using Services.Interfaces;
 
 namespace NaiPoMemento_BE.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/user")]
     [ApiController]
+    [Authorize]
     public class UserController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -16,16 +17,14 @@ namespace NaiPoMemento_BE.Controllers
             _userService = userService;
         }
 
-
-        [Authorize]
-        [HttpGet]
+        [HttpGet("get-all-users")]
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await _userService.GetAllUsersAsync();
             return Ok(users);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("get-user-by-id/{id}")]
         public async Task<IActionResult> GetUserById(string id)
         {
             var user = await _userService.GetUserByIdAsync(id);
@@ -36,11 +35,64 @@ namespace NaiPoMemento_BE.Controllers
             return Ok(user);
         }
 
-        [HttpPost]
+        [HttpGet("get-my-user")]
+        public async Task<IActionResult> GetMyUser()
+        {
+            var user = await _userService.GetMyUserAsync();
+            if (user == null)
+            {
+                return NotFound();
+            }
+            return Ok(user);
+        }
+
+        [HttpPost("create-user")]
         public async Task<IActionResult> CreateUser([FromBody] CreateUserRequest userRequest)
         {
             var createdUser = await _userService.CreateUserAsync(userRequest);
             return CreatedAtAction(nameof(GetAllUsers), new { id = createdUser.Id }, createdUser);
+        }
+
+        [HttpPut("update-user/{id}")]
+        public async Task<IActionResult> UpdateUser(string id, [FromBody] UpdateUserRequest userRequest)
+        {
+            try
+            {
+                await _userService.UpdateUser(id, userRequest);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return NotFound(new { Message = ex.Message });
+            }
+        }
+
+        [HttpPut("update-my-user")]
+        public async Task<IActionResult> UpdateMyUser([FromBody] UpdateUserRequest userRequest)
+        {
+            try
+            {
+                await _userService.UpdateMyUser(userRequest);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return NotFound(new { Message = ex.Message});
+            }
+        }
+
+        [HttpDelete("delete-user/{id}")]
+        public async Task<IActionResult> DeleteUser(string id)
+        {
+            try
+            {
+                await _userService.DeleteUser(id);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return NotFound(new { Message = ex.Message });
+            }
         }
     }
 }
