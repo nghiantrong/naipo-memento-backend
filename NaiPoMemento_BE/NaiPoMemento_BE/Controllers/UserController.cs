@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Models.DTOs.Request.User;
 using Services.Interfaces;
@@ -15,6 +16,8 @@ namespace NaiPoMemento_BE.Controllers
             _userService = userService;
         }
 
+
+        [Authorize]
         [HttpGet]
         public async Task<IActionResult> GetAllUsers()
         {
