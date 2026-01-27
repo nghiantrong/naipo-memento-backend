@@ -1,4 +1,6 @@
-﻿using Models.DTOs.Request.Auth;
+﻿using AutoMapper;
+using Models.DTOs.Request.Auth;
+using Models.DTOs.Response.Auth;
 using Models.Entities;
 using Repositories.Interfaces;
 using Services.Interfaces;
@@ -16,14 +18,16 @@ namespace Services.Implement
         private readonly IUnitOfWork _unitOfWork;
         private readonly ValidateUser _validateUser;
         private readonly TokenService _tokenService;
-        public AuthService(IUnitOfWork unitOfWork, ValidateUser validateUser, TokenService tokenService)
+        private readonly IMapper _mapper;
+        public AuthService(IUnitOfWork unitOfWork, ValidateUser validateUser, TokenService tokenService, IMapper mapper)
         {
             _unitOfWork = unitOfWork;
             _validateUser = validateUser;
             _tokenService = tokenService;
+            _mapper = mapper;
         }
 
-        public async Task<string> Login(LoginRequest loginRequest)
+        public async Task<string> LoginAsync(LoginRequest loginRequest)
         {
             var user = await _validateUser.Validate(loginRequest, _unitOfWork);
             if (user != null)
@@ -34,7 +38,7 @@ namespace Services.Implement
             return null;
         }
 
-        public async Task<User> Register(RegisterRequest registerRequest)
+        public async Task<RegisterResponse> RegisterAsync(RegisterRequest registerRequest)
         {
             try
             {
@@ -61,7 +65,9 @@ namespace Services.Implement
                 await _unitOfWork.UserRepo.AddAsync(newUser);
                 await _unitOfWork.SaveChangesAsync();
 
-                return newUser;
+                var response = _mapper.Map<RegisterResponse>(newUser);
+
+                return response;
             }
             catch (Exception ex)
             {

@@ -58,7 +58,7 @@ namespace NaiPoMemento_BE.Controllers
         {
             try
             {
-                await _userService.UpdateUser(id, userRequest);
+                await _userService.UpdateUserAsync(id, userRequest);
                 return Ok();
             }
             catch (Exception ex)
@@ -72,7 +72,7 @@ namespace NaiPoMemento_BE.Controllers
         {
             try
             {
-                await _userService.UpdateMyUser(userRequest);
+                await _userService.UpdateMyUserAsync(userRequest);
                 return Ok();
             }
             catch (Exception ex)
@@ -86,7 +86,7 @@ namespace NaiPoMemento_BE.Controllers
         {
             try
             {
-                await _userService.DeleteUser(id);
+                await _userService.DeleteUserAsync(id);
                 return Ok();
             }
             catch (Exception ex)

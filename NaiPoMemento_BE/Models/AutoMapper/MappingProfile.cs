@@ -1,5 +1,8 @@
 ﻿using AutoMapper;
+using Models.DTOs.Request.Diary;
 using Models.DTOs.Request.User;
+using Models.DTOs.Response.Auth;
+using Models.DTOs.Response.Diary;
 using Models.DTOs.Response.User;
 using Models.Entities;
 using System;
@@ -17,6 +20,13 @@ namespace Models.AutoMapper
             CreateMap<User, AllUserResponse>().ReverseMap();
             CreateMap<User, CreateUserRequest>().ReverseMap();
             CreateMap<User, UpdateUserRequest>().ReverseMap();
+
+            CreateMap<User, RegisterResponse>().ReverseMap();
+
+            CreateMap<Diary, AllDiaryResponse>().ReverseMap();
+            CreateMap<Diary, CreateDiaryRequest>().ReverseMap();
+            CreateMap<Diary, UpdateDiaryContentRequest>().ReverseMap();
+
         }
     }
 }

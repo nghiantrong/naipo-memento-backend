@@ -10,6 +10,8 @@ namespace NaiPoMemento_BE.ServiceExtension
         {
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<IDiaryService, DiaryService>();
+
             services.AddScoped<TokenService>();
             services.AddScoped<ValidateUser>();
 

@@ -14,8 +14,8 @@ namespace Services.Interfaces
         Task<AllUserResponse> GetUserByIdAsync(string id);
         Task<AllUserResponse> GetMyUserAsync();
         Task<AllUserResponse> CreateUserAsync(CreateUserRequest user);
-        Task UpdateUser(string id, UpdateUserRequest user);
-        Task UpdateMyUser(UpdateUserRequest user);
-        Task DeleteUser(string id);
+        Task UpdateUserAsync(string id, UpdateUserRequest user);
+        Task UpdateMyUserAsync(UpdateUserRequest user);
+        Task DeleteUserAsync(string id);
     }
 }

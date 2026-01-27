@@ -1,4 +1,5 @@
 ﻿using Models.DTOs.Request.Auth;
+using Models.DTOs.Response.Auth;
 using Models.Entities;
 using System;
 using System.Collections.Generic;
@@ -10,7 +11,7 @@ namespace Services.Interfaces
 {
     public interface IAuthService
     {
-        Task<string> Login(LoginRequest loginRequest);
-        Task<User> Register(RegisterRequest registerRequest);
+        Task<string> LoginAsync(LoginRequest loginRequest);
+        Task<RegisterResponse> RegisterAsync(RegisterRequest registerRequest);
     }
 }

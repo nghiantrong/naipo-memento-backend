@@ -35,7 +35,7 @@ namespace Services.Implement
             return response;
         }
 
-        public async Task DeleteUser(string id)
+        public async Task DeleteUserAsync(string id)
         {
             var existingUser = await _unitOfWork.UserRepo.GetByIdAsync(id);
             if (existingUser == null)
@@ -77,13 +77,13 @@ namespace Services.Implement
             var user = await _unitOfWork.UserRepo.GetByIdAsync(id);
             if (user == null)
             {
-                return null;
+                throw new Exception("User not found."); ;
             }
             var response = _mapper.Map<AllUserResponse>(user);
             return response;
         }
 
-        public async Task UpdateMyUser(UpdateUserRequest user)
+        public async Task UpdateMyUserAsync(UpdateUserRequest user)
         {
             var claim = _httpContextAccessor.HttpContext.User.Claims.FirstOrDefault(c => c.Type == "Id");
             var userId = claim?.Value;
@@ -103,7 +103,7 @@ namespace Services.Implement
             await _unitOfWork.SaveChangesAsync();
         }
 
-        public async Task UpdateUser(string id, UpdateUserRequest user)
+        public async Task UpdateUserAsync(string id, UpdateUserRequest user)
         {
             var existingUser = await _unitOfWork.UserRepo.GetByIdAsync(id);
             if (existingUser == null)

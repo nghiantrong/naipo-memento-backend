@@ -19,7 +19,7 @@ namespace NaiPoMemento_BE.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginRequest loginRequest)
         {
-            var token = await _authService.Login(loginRequest);
+            var token = await _authService.LoginAsync(loginRequest);
             if (token != null)
             {
                 return Ok(new { Token = token });
@@ -32,7 +32,7 @@ namespace NaiPoMemento_BE.Controllers
         {
             try
             {
-                var user = await _authService.Register(registerRequest);
+                var user = await _authService.RegisterAsync(registerRequest);
                 return Ok(user);
             }
             catch (Exception ex)
