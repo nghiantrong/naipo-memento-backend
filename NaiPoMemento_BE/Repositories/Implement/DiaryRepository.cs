@@ -12,14 +12,11 @@ namespace Repositories.Implement
 {
     public class DiaryRepository : GenericRepository<Diary>, IDiaryRepository
     {
-        private readonly IHttpContextAccessor _httpContextAccessor;
-
-        public DiaryRepository(NpmDbContext context, IHttpContextAccessor httpContextAccessor) : base(context)
+        public DiaryRepository(NpmDbContext context) : base(context)
         {
-            _httpContextAccessor = httpContextAccessor;
         }
 
-        public async Task<IEnumerable<Diary>> GetAllDiariesAsync()
+        public async Task<IEnumerable<Diary>> GetAllDiariesAsync(IHttpContextAccessor _httpContextAccessor)
         {
             var id = _httpContextAccessor.HttpContext.User.Claims.FirstOrDefault(c => c.Type == "Id")?.Value;
             return await _context.Diaries

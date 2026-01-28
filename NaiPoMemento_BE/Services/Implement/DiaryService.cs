@@ -29,6 +29,10 @@ namespace Services.Implement
         public async Task<AllDiaryResponse> CreateDiaryAsync(CreateDiaryRequest request)
         {
             var userId = _httpContextAccessor.HttpContext.User.Claims.FirstOrDefault(c => c.Type == "Id")?.Value;
+            if (userId == null)
+            {
+                throw new Exception("User not login.");
+            }
             var diary = _mapper.Map<Diary>(request);
             diary.UserId = userId;
             await _unitOfWork.DiaryRepo.AddAsync(diary);
@@ -52,14 +56,14 @@ namespace Services.Implement
 
         public async Task<IEnumerable<AllDiaryResponse>> GetAllDiariesAsync()
         {
-            var diaries = await _unitOfWork.DiaryRepo.GetAllDiariesAsync();
+            var diaries = await _unitOfWork.DiaryRepo.GetAllDiariesAsync(_httpContextAccessor);
             var response = _mapper.Map<IEnumerable<AllDiaryResponse>>(diaries);
             return response;
         }
 
         public async Task<AllDiaryResponse> GetDiaryByIdAsync(string id)
         {
-            var myDiaries = await _unitOfWork.DiaryRepo.GetAllDiariesAsync();
+            var myDiaries = await _unitOfWork.DiaryRepo.GetAllDiariesAsync(_httpContextAccessor);
             var diary = myDiaries.FirstOrDefault(d => d.Id == id);
             if (diary == null)
             {

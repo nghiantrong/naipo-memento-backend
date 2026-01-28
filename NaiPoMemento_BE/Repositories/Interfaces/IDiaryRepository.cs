@@ -1,4 +1,5 @@
-﻿using Models.Entities;
+﻿using Microsoft.AspNetCore.Http;
+using Models.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,6 @@ namespace Repositories.Interfaces
 {
     public interface IDiaryRepository : IGenericRepository<Diary>
     {
-        Task<IEnumerable<Diary>> GetAllDiariesAsync();
+        Task<IEnumerable<Diary>> GetAllDiariesAsync(IHttpContextAccessor _httpContextAccessor);
     }
 }
