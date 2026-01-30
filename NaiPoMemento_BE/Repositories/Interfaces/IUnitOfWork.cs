@@ -13,7 +13,7 @@ namespace Repositories.Interfaces
         IGenericRepository<AnniversaryUser> AnniversaryUserRepo { get; }
         IDiaryRepository DiaryRepo { get; }
         IEventRepository EventRepo { get; }
-        IGenericRepository<Note> NoteRepo { get; }
+        INoteRepository NoteRepo { get; }
         IGenericRepository<Notification> NotificationRepo { get; }
         IUserRepository UserRepo { get; }
 

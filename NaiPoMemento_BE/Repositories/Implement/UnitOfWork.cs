@@ -15,7 +15,7 @@ namespace Repositories.Implement
         private IGenericRepository<AnniversaryUser> _anniversaryUserRepo;
         private IDiaryRepository _diaryRepo;
         private IEventRepository _eventRepo;
-        private IGenericRepository<Note> _noteRepo;
+        private INoteRepository _noteRepo;
         private IGenericRepository<Notification> _notificationRepo;
         private IUserRepository _userRepo;
 
@@ -28,7 +28,7 @@ namespace Repositories.Implement
         public IGenericRepository<AnniversaryUser> AnniversaryUserRepo => _anniversaryUserRepo ??= new GenericRepository<AnniversaryUser>(_context);
         public IDiaryRepository DiaryRepo => _diaryRepo ??= new DiaryRepository(_context);
         public IEventRepository EventRepo => _eventRepo ??= new EventRepository(_context);
-        public IGenericRepository<Note> NoteRepo => _noteRepo ??= new GenericRepository<Note>(_context);
+        public INoteRepository NoteRepo => _noteRepo ??= new NoteRepository(_context);
         public IGenericRepository<Notification> NotificationRepo => _notificationRepo ??= new GenericRepository<Notification>(_context);
         public IUserRepository UserRepo => _userRepo ??= new UserRepository(_context);
 

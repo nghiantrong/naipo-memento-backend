@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
 using Models.DTOs.Request.Diary;
 using Models.DTOs.Request.Event;
+using Models.DTOs.Request.Note;
 using Models.DTOs.Request.User;
 using Models.DTOs.Response.Auth;
 using Models.DTOs.Response.Diary;
 using Models.DTOs.Response.Event;
+using Models.DTOs.Response.Note;
 using Models.DTOs.Response.User;
 using Models.Entities;
 using System;
@@ -32,6 +34,10 @@ namespace Models.AutoMapper
             CreateMap<Event, AllEventResponse>().ReverseMap();
             CreateMap<Event, CreateEventRequest>().ReverseMap();
             CreateMap<Event, UpdateEventRequest>().ReverseMap();
+
+            CreateMap<Note, AllNoteResponse>().ReverseMap();
+            CreateMap<Note, CreateNoteRequest>().ReverseMap();
+            CreateMap<Note, UpdateNoteRequest>().ReverseMap();
 
         }
     }
