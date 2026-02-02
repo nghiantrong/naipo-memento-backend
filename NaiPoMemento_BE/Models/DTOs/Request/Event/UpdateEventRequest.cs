@@ -8,5 +8,9 @@ namespace Models.DTOs.Request.Event
 {
     public class UpdateEventRequest
     {
+        public string Title { get; set; }
+        public TimeOnly StartTime { get; set; }
+        public TimeOnly EndTime { get; set; }
+        public string Location { get; set; }
     }
 }

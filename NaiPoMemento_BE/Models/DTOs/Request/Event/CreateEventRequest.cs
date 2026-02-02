@@ -12,8 +12,6 @@ namespace Models.DTOs.Request.Event
         public DateOnly Date { get; set; }
         public TimeOnly StartTime { get; set; }
         public TimeOnly EndTime { get; set; }
-        public int Status { get; set; }
         public string Location { get; set; }
-        public string UserId { get; set; }
     }
 }

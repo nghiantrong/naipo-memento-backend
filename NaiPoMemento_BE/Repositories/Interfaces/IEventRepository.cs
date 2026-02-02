@@ -9,5 +9,6 @@ namespace Repositories.Interfaces
 {
     public interface IEventRepository : IGenericRepository<Event>
     {
+        Task<IEnumerable<Event>> GetEventsByUserIdAsync(string userId);
     }
 }

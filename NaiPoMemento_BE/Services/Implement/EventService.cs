@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Http;
+using Models.Constants;
 using Models.DTOs.Request.Event;
 using Models.DTOs.Response.Event;
 using Models.Entities;
@@ -28,8 +29,11 @@ namespace Services.Implement
             {
                 throw new Exception("User not login.");
             }
+
             var eventEntity = _mapper.Map<Event>(createEventRequest);
             eventEntity.UserId = userId;
+            eventEntity.Status = (int)EventStatusEnum.Scheduled;
+
             await _unitOfWork.EventRepo.AddAsync(eventEntity);
             await _unitOfWork.SaveChangesAsync();
             var response = _mapper.Map<AllEventResponse>(eventEntity);
@@ -66,6 +70,18 @@ namespace Services.Implement
             return response;
         }
 
+        public async Task<AllEventResponse> GetEventsByUserIdAsync(string userId)
+        {
+            var events = await _unitOfWork.EventRepo.GetEventsByUserIdAsync(userId);
+            if (events == null)
+            {
+                throw new Exception("Events not found.");
+            }
+
+            var response = _mapper.Map<AllEventResponse>(events);
+            return response;
+        }
+
         public async Task UpdateEventAsync(string id, UpdateEventRequest updateEventRequest)
         {
             var existingEvent = await _unitOfWork.EventRepo.GetByIdAsync(id);
@@ -75,6 +91,19 @@ namespace Services.Implement
             }
 
             _mapper.Map(updateEventRequest, existingEvent);
+            _unitOfWork.EventRepo.Update(existingEvent);
+            await _unitOfWork.SaveChangesAsync();
+        }
+
+        public async Task UpdateEventStatusAsync(string id, UpdateEventStatusRequest request)
+        {
+            var existingEvent = await _unitOfWork.EventRepo.GetByIdAsync(id);
+            if (existingEvent == null)
+            {
+                throw new Exception("Event not found.");
+            }
+
+            _mapper.Map(request, existingEvent);
             _unitOfWork.EventRepo.Update(existingEvent);
             await _unitOfWork.SaveChangesAsync();
         }

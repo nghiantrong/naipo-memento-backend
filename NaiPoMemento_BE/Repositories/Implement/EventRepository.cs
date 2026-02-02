@@ -1,4 +1,5 @@
-﻿using Models.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using Models.Entities;
 using Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,13 @@ namespace Repositories.Implement
     {
         public EventRepository(NpmDbContext context) : base(context)
         {
+        }
+
+        public async Task<IEnumerable<Event>> GetEventsByUserIdAsync(string userId)
+        {
+            return await _context.Events
+                                 .Where(e => e.UserId == userId)
+                                 .ToListAsync();
         }
     }
 }
