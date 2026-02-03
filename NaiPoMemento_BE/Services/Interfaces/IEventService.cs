@@ -12,7 +12,7 @@ namespace Services.Interfaces
     {
         Task<IEnumerable<AllEventResponse>> GetAllEventsAsync();
         Task<AllEventResponse> GetEventByIdAsync(string id);
-        Task<AllEventResponse> GetEventsByUserIdAsync(string userId);
+        Task<IEnumerable<AllEventResponse>> GetEventsByUserIdAsync(string userId);
         Task<AllEventResponse> CreateEventAsync(CreateEventRequest createEventRequest);
         Task UpdateEventAsync(string id, UpdateEventRequest updateEventRequest);
         Task UpdateEventStatusAsync(string id, UpdateEventStatusRequest request);

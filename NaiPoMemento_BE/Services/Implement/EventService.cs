@@ -70,15 +70,16 @@ namespace Services.Implement
             return response;
         }
 
-        public async Task<AllEventResponse> GetEventsByUserIdAsync(string userId)
+        public async Task<IEnumerable<AllEventResponse>> GetEventsByUserIdAsync(string userId)
         {
-            var events = await _unitOfWork.EventRepo.GetEventsByUserIdAsync(userId);
-            if (events == null)
+            var user = await _unitOfWork.UserRepo.GetByIdAsync(userId);
+            if (user == null)
             {
-                throw new Exception("Events not found.");
+                throw new Exception("User not found.");
             }
 
-            var response = _mapper.Map<AllEventResponse>(events);
+            var events = await _unitOfWork.EventRepo.GetEventsByUserIdAsync(userId);
+            var response = _mapper.Map<IEnumerable<AllEventResponse>>(events);
             return response;
         }
 
